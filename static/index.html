@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><title>Trend Radar India</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,sans-serif;background:#0b1220;color:#f4f7fb}
+*{box-sizing:border-box}body{margin:0;padding:20px;max-width:760px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;margin:12px 0 22px}
+h1{font-size:25px;margin:0} .sub{color:#9aa9bd;font-size:13px;margin-top:5px}
+button{background:#8ce6bd;color:#10251d;border:0;border-radius:12px;padding:13px 17px;font-weight:750;font-size:15px}
+.panel,.item{background:#151f30;border:1px solid #25344a;border-radius:16px;padding:16px;margin:12px 0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#151f30;border-radius:14px;padding:15px}
+.num{font-size:28px;font-weight:800}.muted{color:#9aa9bd;font-size:12px}
+.item h3{margin:0 0 8px;font-size:16px}.meta{font-size:12px;color:#9aa9bd}
+a{color:#8ce6bd;text-decoration:none;font-weight:650}.actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px}
+#status{color:#9aa9bd;font-size:13px;margin:12px 0}.tag{display:inline-block;border-radius:20px;background:#203b37;color:#9bf0c8;padding:4px 9px;font-size:11px}
+footer{color:#8796aa;font-size:12px;line-height:1.5;margin:24px 0}
+</style></head><body>
+<header><div><h1>📡 TREND RADAR INDIA</h1><div class="sub">Meme • Movie edits • Reels • Viral opportunities</div></div><span class="tag">INDIA</span></header>
+<div class="stats"><div class="stat"><div class="num" id="count">—</div><div class="muted">Discoveries in latest scan</div></div><div class="stat"><div class="num" id="days">7</div><div class="muted">Trend history window (days)</div></div></div>
+<div class="panel"><b>Discover what's moving</b><p class="muted">Scan available free sources and collect results. Instagram discovery links open directly in Instagram or your browser.</p><button onclick="scan()">⚡ Scan trends</button><div id="status">Ready to scan.</div></div>
+<h2 style="font-size:18px">Latest discoveries</h2><div id="results"><div class="muted">Run a scan to see results.</div></div>
+<h2 style="font-size:18px">Explore Instagram topics</h2>
+<div class="panel"><p class="muted">These are useful public hashtag searches, not a claim that the linked reels are the highest-reach posts.</p>
+<div class="actions"><a href="https://www.instagram.com/explore/tags/panchayat/" target="_blank">Panchayat</a><a href="https://www.instagram.com/explore/tags/indianmemes/" target="_blank">Indian memes</a><a href="https://www.instagram.com/explore/tags/bollywoodmemes/" target="_blank">Bollywood memes</a><a href="https://www.instagram.com/explore/tags/movieedits/" target="_blank">Movie edits</a><a href="https://www.instagram.com/explore/tags/reelsindia/" target="_blank">Reels India</a></div></div>
+<footer>Free-tier starter. Google Trends discovery uses an unofficial community library and may be temporarily unavailable. YouTube results require your own free API key. Instagram does not expose unrestricted public Reel search; this app does not fabricate view counts, trend ages or rankings.</footer>
+<script>
+async function scan(){
+ const s=document.getElementById('status');s.textContent='Scanning free sources…';
+ try{const r=await fetch('/api/scan');const d=await r.json();document.getElementById('count').textContent=d.items.length;
+ document.getElementById('results').innerHTML=d.items.map(x=>`<div class="item"><h3>${esc(x.topic)}</h3><div class="meta">${esc(x.source)} · Discovery score: ${x.score||'Not scored'}</div><p class="muted">${esc(x.details)}</p><div class="actions"><a href="${x.url}" target="_blank" rel="noopener">Open source ↗</a><a href="https://www.instagram.com/explore/tags/${encodeURIComponent(x.topic.toLowerCase().replace(/\\s+/g,''))}/" target="_blank" rel="noopener">Find related Reels ↗</a></div></div>`).join('');
+ s.textContent=d.note;
+ }catch(e){s.textContent='Scan failed. Check that the backend is running and try again.';}
+}
+function esc(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+</script></body></html>
